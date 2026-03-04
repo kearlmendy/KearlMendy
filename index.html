@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kearl Mendy is a professional book marketing expert helping authors, self-publishers and publishing houses build powerful campaigns that drive real book sales." />
+  <title>Kearl Mendy | Book Marketing Expert & Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /*
+      COLOR PALETTE
+      Primary Dark:    #1a2332  (Deep Ink Navy)
+      Secondary Dark:  #243044  (Slate Navy)
+      Accent:          #c5854a  (Warm Copper)
+      Accent Hover:    #d9a06a  (Light Copper)
+      Accent Soft:     rgba(197,133,74,0.1)
+      Light BG:        #f9f6f1  (Warm Cream)
+      White:           #ffffff
+      Card Border:     #e8e3da  (Warm Gray)
+      Text Primary:    #1a2332
+      Text Secondary:  #6b7280
+      Text Light:      #8c8577
+    */
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: 'DM Sans', sans-serif; color: #1a2332; background: #fffdf9; line-height: 1.75; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      background: rgba(255,253,249,0.96); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(197,133,74,0.08); transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 4px 30px rgba(26,35,50,0.06); }
+    .nav-inner {
+      max-width: 1240px; margin: auto; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; height: 82px;
+    }
+    .nav-brand {
+      font-family: 'Libre Baskerville', serif; font-size: 1.45rem;
+      font-weight: 700; color: #1a2332; letter-spacing: -0.5px;
+    }
+    .nav-brand .accent { color: #c5854a; }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 58px;
+    }
+    .nav-menu a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #6b7280;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+      padding: 6px 8px;
+      white-space: nowrap;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: 0; left: 8px; right: 8px; height: 2px;
+      background: #c5854a; transition: transform 0.35s ease; transform: scaleX(0); transform-origin: center;
+    }
+    .nav-menu a:hover { color: #1a2332; }
+    .nav-menu a:hover::after { transform: scaleX(1); }
+    .nav-btn {
+      background: #1a2332 !important; color: #fff !important;
+      padding: 11px 28px !important; border-radius: 50px; font-size: 0.82rem !important;
+      letter-spacing: 0.8px !important; transition: all 0.3s !important;
+      margin-left: 6px;
+    }
+    .nav-btn::after { display: none !important; }
+    .nav-btn:hover { background: #c5854a !important; transform: scale(1.03); }
+    .burger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .burger span { display: block; width: 24px; height: 2px; background: #1a2332; border-radius: 2px; transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(160deg, #1a2332 0%, #243044 50%, #151c28 100%);
+      color: #fff; padding: 130px 28px 90px; position: relative; overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute; border-radius: 50%; opacity: 0.06;
+      background: #c5854a;
+    }
+    .hero-bg-circle.one { width: 600px; height: 600px; top: -200px; right: -150px; }
+    .hero-bg-circle.two { width: 400px; height: 400px; bottom: -150px; left: -100px; }
+    .hero-bg-circle.three { width: 200px; height: 200px; top: 40%; left: 30%; opacity: 0.03; }
+    .hero-inner {
+      max-width: 1180px; margin: auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-text .tag {
+      display: inline-block; background: rgba(197,133,74,0.12); border: 1px solid rgba(197,133,74,0.2);
+      color: #d9a06a; padding: 7px 18px; border-radius: 50px; font-size: 0.76rem;
+      font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 26px;
+    }
+    .hero-text h1 {
+      font-family: 'Libre Baskerville', serif; font-size: 3.2rem;
+      font-weight: 700; line-height: 1.2; margin-bottom: 22px;
+    }
+    .hero-text h1 .highlight { color: #d9a06a; }
+    .hero-text p { font-size: 1.05rem; color: rgba(255,255,255,0.68); margin-bottom: 36px; max-width: 520px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 15px 30px;
+      border-radius: 50px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      transition: all 0.3s; border: none; letter-spacing: 0.5px;
+    }
+    .btn-accent { background: #c5854a; color: #fff; }
+    .btn-accent:hover { background: #d9a06a; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(197,133,74,0.3); }
+    .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.2); }
+    .btn-ghost:hover { border-color: #d9a06a; color: #d9a06a; }
+    .hero-image {
+      display: flex; justify-content: center; align-items: center; position: relative;
+    }
+    .hero-photo-wrapper {
+      width: 380px; height: 460px; border-radius: 20px; overflow: hidden;
+      border: 4px solid rgba(197,133,74,0.3); position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+    .hero-photo-wrapper img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-float-card {
+      position: absolute; background: #fff; color: #1a2332; border-radius: 14px;
+      padding: 16px 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      font-size: 0.82rem; font-weight: 700;
+    }
+    .hero-float-card.top { top: -10px; right: -30px; }
+    .hero-float-card.bottom { bottom: 20px; left: -30px; }
+    .hero-float-card .num { font-size: 1.5rem; color: #c5854a; display: block; line-height: 1; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 110px 28px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .badge {
+      display: inline-block; background: rgba(197,133,74,0.1); color: #c5854a;
+      padding: 6px 16px; border-radius: 50px; font-size: 0.74rem;
+      font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .heading {
+      font-family: 'Libre Baskerville', serif; font-size: 2.4rem;
+      font-weight: 700; color: #1a2332; margin-bottom: 14px; line-height: 1.25;
+    }
+    .subtext { font-size: 1rem; color: #6b7280; max-width: 600px; margin-bottom: 50px; }
+    .center { text-align: center; }
+    .center .subtext { margin-left: auto; margin-right: auto; }
+
+    /* ===== PROBLEMS ===== */
+    .problems { background: #f9f6f1; }
+    .prob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .prob-card {
+      background: #fff; padding: 32px 28px; border-radius: 16px;
+      border: 1px solid #e8e3da; transition: all 0.35s;
+    }
+    .prob-card:hover { border-color: #c5854a; transform: translateY(-5px); box-shadow: 0 15px 40px rgba(26,35,50,0.06); }
+    .prob-card .ico { font-size: 2rem; margin-bottom: 16px; display: block; }
+    .prob-card h3 { font-size: 1.02rem; font-weight: 700; color: #1a2332; margin-bottom: 8px; }
+    .prob-card p { font-size: 0.88rem; color: #6b7280; }
+
+    /* ===== ABOUT ===== */
+    .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .about-photo-col { position: relative; }
+    .about-photo-frame {
+      width: 100%; aspect-ratio: 4/5; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 25px 60px rgba(26,35,50,0.12);
+    }
+    .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-accent {
+      position: absolute; bottom: -20px; right: -20px; width: 180px; height: 180px;
+      border: 3px solid rgba(197,133,74,0.2); border-radius: 18px; z-index: -1;
+    }
+    .about-text .lead { font-size: 1.06rem; color: #3a4250; margin-bottom: 20px; line-height: 1.85; }
+    .about-text p { color: #6b7280; margin-bottom: 14px; font-size: 0.93rem; }
+    .about-text strong { color: #1a2332; }
+    .pillars { margin-top: 34px; }
+    .pillar { display: flex; gap: 16px; margin-bottom: 22px; }
+    .pillar-num {
+      flex-shrink: 0; width: 38px; height: 38px; background: linear-gradient(135deg, #1a2332, #2d3b50);
+      color: #d9a06a; display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; font-weight: 800; font-size: 0.82rem;
+    }
+    .pillar h4 { font-size: 0.92rem; font-weight: 700; color: #1a2332; margin-bottom: 3px; }
+    .pillar p { font-size: 0.84rem; color: #6b7280; }
+
+    /* ===== EXPERTISE BAR ===== */
+    .expertise-bar {
+      background: #1a2332; padding: 60px 28px;
+    }
+    .expertise-inner {
+      max-width: 1100px; margin: auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center;
+    }
+    .exp-item .exp-num {
+      font-family: 'Libre Baskerville', serif; font-size: 2.4rem;
+      font-weight: 700; color: #d9a06a; line-height: 1;
+    }
+    .exp-item p { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 6px; font-weight: 500; }
+
+    /* ===== SERVICES ===== */
+    .services { background: #f9f6f1; }
+    .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .srv-card {
+      background: #fff; border-radius: 16px; padding: 34px 30px;
+      border: 1px solid #e8e3da; transition: all 0.35s; position: relative; overflow: hidden;
+    }
+    .srv-card::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: linear-gradient(180deg, #c5854a, #1a2332); opacity: 0; transition: opacity 0.3s;
+    }
+    .srv-card:hover::after { opacity: 1; }
+    .srv-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(26,35,50,0.07); }
+    .srv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .srv-icon {
+      width: 48px; height: 48px; border-radius: 12px; display: flex;
+      align-items: center; justify-content: center; font-size: 1.3rem;
+      background: rgba(197,133,74,0.1);
+    }
+    .srv-card h3 { font-size: 1.08rem; font-weight: 700; color: #1a2332; }
+    .srv-card > p { font-size: 0.88rem; color: #6b7280; margin-bottom: 14px; }
+    .srv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .srv-tags span {
+      background: #f9f6f1; padding: 5px 12px; border-radius: 6px;
+      font-size: 0.76rem; font-weight: 600; color: #5a5347;
+    }
+
+    /* ===== FRAMEWORK ===== */
+    .framework { background: #1a2332; color: #fff; position: relative; overflow: hidden; }
+    .framework::before {
+      content: ''; position: absolute; top: 0; right: 0; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(197,133,74,0.07), transparent 70%); border-radius: 50%;
+    }
+    .framework .badge { background: rgba(197,133,74,0.15); }
+    .framework .heading { color: #fff; }
+    .framework .subtext { color: rgba(255,255,255,0.45); }
+    .phase-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; z-index: 1; }
+    .phase-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 30px 22px; text-align: center; transition: all 0.35s;
+    }
+    .phase-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(197,133,74,0.3); transform: translateY(-4px); }
+    .phase-num {
+      width: 46px; height: 46px; background: #c5854a; color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; margin: 0 auto 16px;
+    }
+    .phase-card h3 { font-size: 0.95rem; font-weight: 700; color: #d9a06a; margin-bottom: 8px; }
+    .phase-card p { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+    /* ===== PACKAGES ===== */
+    .packages { background: #fffdf9; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .pkg-card {
+      background: #fff; border: 2px solid #e8e3da; border-radius: 18px;
+      padding: 34px 24px; text-align: center; transition: all 0.35s; position: relative;
+    }
+    .pkg-card.pop { border-color: #c5854a; }
+    .pkg-card.pop::before {
+      content: 'MOST POPULAR'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: #c5854a; color: #fff; padding: 5px 18px; border-radius: 50px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px;
+    }
+    .pkg-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(26,35,50,0.07); }
+    .pkg-card h3 { font-family: 'Libre Baskerville', serif; font-size: 1.2rem; font-weight: 700; color: #1a2332; margin-bottom: 6px; }
+    .pkg-card .desc { font-size: 0.82rem; color: #8c8577; margin-bottom: 22px; }
+    .pkg-card ul { text-align: left; margin-bottom: 26px; }
+    .pkg-card li { font-size: 0.83rem; color: #5a5347; padding: 5px 0 5px 20px; position: relative; }
+    .pkg-card li::before { content: '\2713'; position: absolute; left: 0; color: #c5854a; font-weight: 700; font-size: 0.85rem; }
+    .pkg-btn {
+      display: inline-block; padding: 12px 28px; border: 2px solid #1a2332; color: #1a2332;
+      border-radius: 50px; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.5px;
+      transition: all 0.3s; cursor: pointer; background: transparent;
+    }
+    .pkg-btn:hover { background: #1a2332; color: #fff; }
+
+    /* ===== RESOURCES ===== */
+    .resources { background: #f9f6f1; }
+    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .res-card {
+      background: #fff; border: 1px solid #e8e3da; border-radius: 14px;
+      padding: 26px; display: flex; gap: 16px; align-items: flex-start; transition: all 0.3s;
+    }
+    .res-card:hover { border-color: #c5854a; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(26,35,50,0.05); }
+    .res-ico {
+      flex-shrink: 0; width: 46px; height: 46px; background: rgba(197,133,74,0.1);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .res-card h4 { font-size: 0.9rem; font-weight: 700; color: #1a2332; margin-bottom: 3px; }
+    .res-card p { font-size: 0.8rem; color: #8c8577; }
+
+    /* ===== FAQ ===== */
+    .faq { background: #fffdf9; }
+    .faq-list { max-width: 740px; margin: 0 auto; }
+    .faq-item {
+      background: #fff; border: 1px solid #e8e3da; border-radius: 14px;
+      margin-bottom: 12px; overflow: hidden; transition: border-color 0.3s;
+    }
+    .faq-item:hover { border-color: #c5854a; }
+    .faq-q {
+      width: 100%; padding: 20px 26px; background: none; border: none;
+      text-align: left; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center;
+      font-size: 0.93rem; font-weight: 700; color: #1a2332;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .faq-q .ic { font-size: 1.3rem; color: #c5854a; transition: transform 0.3s; flex-shrink: 0; margin-left: 12px; }
+    .faq-a { padding: 0 26px 20px; font-size: 0.88rem; color: #6b7280; display: none; line-height: 1.8; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .ic { transform: rotate(45deg); }
+
+    /* ===== CONTACT ===== */
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: start; }
+    .contact-left p { font-size: 0.95rem; color: #6b7280; margin-bottom: 24px; }
+    .email-box {
+      background: #f9f6f1; padding: 22px 26px; border-radius: 14px;
+      border: 1px solid #e8e3da; margin-bottom: 24px;
+    }
+    .email-box .lbl { font-size: 0.72rem; font-weight: 700; color: #8c8577; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+    .email-box a { font-size: 1.1rem; font-weight: 700; color: #1a2332; transition: color 0.3s; }
+    .email-box a:hover { color: #c5854a; }
+    .note { font-size: 0.82rem; color: #8c8577; font-style: italic; margin-bottom: 28px; }
+    .timeline { margin-top: 10px; }
+    .tl-step { display: flex; gap: 14px; margin-bottom: 16px; }
+    .tl-dot {
+      flex-shrink: 0; width: 30px; height: 30px; background: #c5854a; color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.75rem;
+    }
+    .tl-step p { font-size: 0.86rem; color: #5a5347; }
+    .tl-step strong { color: #1a2332; }
+    .form-box {
+      background: #fff; padding: 38px 34px; border-radius: 18px;
+      border: 1px solid #e8e3da; box-shadow: 0 10px 40px rgba(26,35,50,0.04);
+    }
+    .form-box h3 { font-family: 'Libre Baskerville', serif; font-size: 1.2rem; font-weight: 700; color: #1a2332; margin-bottom: 26px; }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 0.8rem; font-weight: 600; color: #3a4250; margin-bottom: 5px; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 12px 16px; border: 1.5px solid #e0dbd2; border-radius: 10px;
+      font-size: 0.88rem; font-family: 'DM Sans', sans-serif; transition: border 0.3s;
+      background: #faf8f5; color: #1a2332;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: #c5854a; background: #fff; }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .submit-btn {
+      width: 100%; padding: 15px; background: #1a2332; color: #fff; border: none;
+      border-radius: 50px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      letter-spacing: 0.5px; transition: all 0.3s; font-family: 'DM Sans', sans-serif; margin-top: 6px;
+    }
+    .submit-btn:hover { background: #c5854a; }
+    .submit-btn.loading { pointer-events: none; opacity: 0.7; }
+    .submit-btn.loading::after {
+      content: ''; display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; margin-left: 10px; vertical-align: middle;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .form-ok { display: none; text-align: center; padding: 50px 20px; }
+    .form-ok.show { display: block; }
+    .form-ok .chk {
+      width: 64px; height: 64px; background: #c5854a; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px; font-size: 1.8rem; color: #fff;
+    }
+    .form-ok h3 { font-family: 'Libre Baskerville', serif; font-size: 1.2rem; color: #1a2332; margin-bottom: 10px; }
+    .form-ok p { font-size: 0.9rem; color: #6b7280; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #1a2332, #243044); color: #fff;
+      text-align: center; padding: 80px 28px;
+    }
+    .cta h2 { font-family: 'Libre Baskerville', serif; font-size: 2rem; font-weight: 700; margin-bottom: 14px; }
+    .cta p { font-size: 0.95rem; color: rgba(255,255,255,0.55); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #111821; color: rgba(255,255,255,0.35); text-align: center; padding: 36px 28px;
+    }
+    .footer-brand { font-family: 'Libre Baskerville', serif; font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .footer-brand .accent { color: #c5854a; }
+    .footer p { font-size: 0.78rem; margin-bottom: 3px; }
+    .footer a { color: #c5854a; }
+    .footer-line { width: 40px; height: 2px; background: #c5854a; margin: 14px auto; opacity: 0.3; }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.shown { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .phase-grid { grid-template-columns: repeat(3, 1fr); }
+      .pkg-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-menu { gap: 36px; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner, .about-layout, .contact-layout { grid-template-columns: 1fr; }
+      .hero-image { order: -1; }
+      .hero-photo-wrapper { width: 280px; height: 340px; }
+      .hero-float-card.top { right: 0; }
+      .hero-float-card.bottom { left: 0; }
+      .hero-text { text-align: center; }
+      .hero-text p { margin: 0 auto 36px; }
+      .hero-btns { justify-content: center; }
+      .hero h1 { font-size: 2.4rem; }
+      .heading { font-size: 2rem; }
+      .prob-grid, .srv-grid, .res-grid { grid-template-columns: 1fr; }
+      .expertise-inner { grid-template-columns: repeat(2, 1fr); }
+      .phase-grid { grid-template-columns: 1fr 1fr; }
+      .about-accent { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none; position: absolute; top: 82px; left: 0; width: 100%;
+        background: #fffdf9; flex-direction: column; padding: 28px 32px; gap: 22px;
+        box-shadow: 0 15px 40px rgba(26,35,50,0.08); border-top: 1px solid #e8e3da;
+      }
+      .nav-menu.open { display: flex; }
+      .burger { display: flex; }
+      .hero h1 { font-size: 2rem; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .phase-grid { grid-template-columns: 1fr; }
+      .fg-row { grid-template-columns: 1fr; }
+      .expertise-inner { grid-template-columns: 1fr 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">Kearl <span class="accent">Mendy</span></a>
+      <div class="nav-menu" id="navMenu">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#framework">Process</a>
+        <a href="#packages">Packages</a>
+        <a href="#faq-section">FAQ</a>
+        <a href="#contact" class="nav-btn">Get Started</a>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-circle one"></div>
+    <div class="hero-bg-circle two"></div>
+    <div class="hero-bg-circle three"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="tag">Book Marketing Expert and Specialist</div>
+        <h1>Your Book Deserves to Be <span class="highlight">Read by the World.</span></h1>
+        <p>I am Kearl Mendy, a dedicated Book Marketing Expert helping authors, self-publishers, and publishing houses build sustainable book sales with custom, data-driven marketing strategies.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-accent">Book Free Strategy Session</a>
+          <a href="#services" class="btn btn-ghost">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-photo-wrapper">
+          <img src="kearl.png" alt="Kearl Mendy, Book Marketing Expert and Specialist" />
+        </div>
+        <div class="hero-float-card top">
+          <span class="num">500+</span> Authors Helped
+        </div>
+        <div class="hero-float-card bottom">
+          <span class="num">100%</span> Dedicated Support
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROBLEMS ===== -->
+  <section class="problems" id="problems">
+    <div class="wrap">
+      <div class="center">
+        <div class="badge">The Challenge</div>
+        <h2 class="heading">Why Most Books Fail and How I Fix It</h2>
+        <p class="subtext">Over 11,000 books are published daily. Talent alone is not enough. Here are the challenges I eliminate for my clients.</p>
+      </div>
+      <div class="prob-grid">
+        <div class="prob-card reveal"><span class="ico">🎯</span><h3>No Marketing Strategy</h3><p>Most authors publish and pray. I replace hope with a clear, data-backed system built around your book.</p></div>
+        <div class="prob-card reveal"><span class="ico">💸</span><h3>Wasted Budget</h3><p>Generic promotions drain money. I build campaigns with measurable ROI so every dollar delivers results.</p></div>
+        <div class="prob-card reveal"><span class="ico">🔍</span><h3>Invisible on Amazon</h3><p>Without optimization your book never surfaces. I master the algorithm so readers find you.</p></div>
+        <div class="prob-card reveal"><span class="ico">🏷️</span><h3>No Author Brand</h3><p>No website, no list, no presence. I build a professional brand that attracts readers and credibility.</p></div>
+        <div class="prob-card reveal"><span class="ico">📊</span><h3>Vanity Metrics</h3><p>Likes do not pay bills. I focus on strategies that drive actual sales, growth, and revenue.</p></div>
+        <div class="prob-card reveal"><span class="ico">🔥</span><h3>Author Burnout</h3><p>Doing everything alone leads to exhaustion. I become your strategic partner so you focus on writing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-layout">
+        <div class="about-photo-col reveal">
+          <div class="about-photo-frame">
+            <img src="kearl.png" alt="Kearl Mendy, Book Marketing Expert" />
+          </div>
+          <div class="about-accent"></div>
+        </div>
+        <div class="about-text reveal">
+          <div class="badge">About Me</div>
+          <h2 class="heading">The Book Marketing Expert Authors Trust</h2>
+          <p class="lead">Every great mission starts with a defining moment. For me, it was watching a brilliant author sit with boxes of unsold books. The writing was exceptional. The message was powerful. But the world had never heard of it.</p>
+          <p>That book did not fail because it was not good enough. It failed because no one marketed it. That moment shaped my entire career.</p>
+          <p>Today, I am <strong>Kearl Mendy</strong>, a Book Marketing Expert and Specialist dedicated to solving the number one problem authors face: <strong>visibility</strong>. My mission is simple: to ensure no great book goes unread.</p>
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pillar-num">01</div>
+              <div><h4>Strategy Before Tactics</h4><p>Deep research into your reader, market, and channels before any action is taken.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">02</div>
+              <div><h4>Data Over Guesswork</h4><p>Every decision grounded in market research, keyword analysis, and performance metrics.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">03</div>
+              <div><h4>Authenticity Over Hype</h4><p>Campaigns that connect genuinely and build lasting trust with your audience.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">04</div>
+              <div><h4>Systems Over Spikes</h4><p>Repeatable frameworks that move books consistently over time, not one-time luck.</p></div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">05</div>
+              <div><h4>Partnership Over Transaction</h4><p>You are not a project. You are a partner. Your success is my success.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERTISE BAR ===== -->
+  <div class="expertise-bar">
+    <div class="expertise-inner">
+      <div class="exp-item reveal"><div class="exp-num">500+</div><p>Authors Served</p></div>
+      <div class="exp-item reveal"><div class="exp-num">50+</div><p>Bestseller Campaigns</p></div>
+      <div class="exp-item reveal"><div class="exp-num">15+</div><p>Genres Covered</p></div>
+      <div class="exp-item reveal"><div class="exp-num">100%</div><p>Client Dedication</p></div>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="center">
+        <div class="badge">Services</div>
+        <h2 class="heading">Comprehensive Book Marketing Solutions</h2>
+        <p class="subtext">Every campaign is tailored to your genre, audience, publishing path, budget, and vision for success.</p>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">📣</div><h3>Book Launch Campaigns</h3></div>
+          <p>Full pre-launch, launch day, and post-launch strategies that create unstoppable momentum from Day 1.</p>
+          <div class="srv-tags"><span>Market Research</span><span>ARC Campaigns</span><span>Launch Teams</span><span>Multi-Channel</span><span>Monitoring</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">🔍</div><h3>Amazon and Book SEO</h3></div>
+          <p>Get discovered by readers actively searching for books like yours through strategic optimization.</p>
+          <div class="srv-tags"><span>Keyword Research</span><span>Categories</span><span>A+ Content</span><span>Description Copy</span><span>Conversion</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">📱</div><h3>Social Media Marketing</h3></div>
+          <p>Build a thriving community across BookTok, Bookstagram, Facebook, X, YouTube, and Goodreads.</p>
+          <div class="srv-tags"><span>Content Calendars</span><span>Community</span><span>Influencers</span><span>Reels and Shorts</span><span>Reporting</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">✉️</div><h3>Email Marketing and Funnels</h3></div>
+          <p>Turn casual readers into lifelong fans with automated sequences and strategic list building.</p>
+          <div class="srv-tags"><span>List Building</span><span>Lead Magnets</span><span>Automations</span><span>Launch Emails</span><span>Segmentation</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">📰</div><h3>PR and Media Outreach</h3></div>
+          <p>Get featured in blogs, podcasts, magazines, and review sites your target readers follow.</p>
+          <div class="srv-tags"><span>Press Releases</span><span>Podcasts</span><span>Blog Tours</span><span>Reviews</span><span>Media Kits</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">🎨</div><h3>Author Branding</h3></div>
+          <p>Build a professional, memorable author brand that stands out and attracts loyal readers.</p>
+          <div class="srv-tags"><span>Brand Strategy</span><span>Author Bios</span><span>Visual Identity</span><span>Positioning</span><span>Consistency</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">💰</div><h3>Paid Advertising</h3></div>
+          <p>Reach thousands of targeted readers through Amazon Ads, Facebook Ads, BookBub, and Instagram.</p>
+          <div class="srv-tags"><span>Amazon Ads</span><span>Facebook Ads</span><span>BookBub</span><span>A/B Testing</span><span>ROI Tracking</span></div>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-head"><div class="srv-icon">📊</div><h3>Marketing Audits and Consulting</h3></div>
+          <p>Expert analysis of your current strategy with actionable recommendations for improvement.</p>
+          <div class="srv-tags"><span>Listing Review</span><span>Social Audit</span><span>Ad Review</span><span>Competitors</span><span>Action Plan</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FRAMEWORK ===== -->
+  <section class="framework" id="framework">
+    <div class="wrap">
+      <div class="center">
+        <div class="badge">My Process</div>
+        <h2 class="heading">The Kearl Mendy 5-Phase Framework</h2>
+        <p class="subtext">A proven system that takes books from obscurity to visibility and builds lasting author careers.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="phase-card reveal">
+          <div class="phase-num">1</div>
+          <h3>Foundation</h3>
+          <p>Analyze your book, market, competition, and ideal reader. Build the strategic roadmap.</p>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num">2</div>
+          <h3>Pre-Launch</h3>
+          <p>Build anticipation with ARC teams, teasers, email lists, and strategic partnerships.</p>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num">3</div>
+          <h3>Launch</h3>
+          <p>Multi-channel activation driving sales, reviews, and algorithm momentum from Day 1.</p>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num">4</div>
+          <h3>Growth</h3>
+          <p>Sustained visibility through evergreen content, ad optimization, and community building.</p>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num">5</div>
+          <h3>Authority</h3>
+          <p>Position you as a recognized brand with systems for multi-book career success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PACKAGES ===== -->
+  <section class="packages" id="packages">
+    <div class="wrap">
+      <div class="center">
+        <div class="badge">Packages</div>
+        <h2 class="heading">Choose Your Level of Support</h2>
+        <p class="subtext">From focused solutions to full-service campaigns. Custom packages also available.</p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card reveal">
+          <h3>Starter</h3>
+          <p class="desc">New authors on a budget</p>
+          <ul>
+            <li>Amazon listing optimization</li>
+            <li>1 platform social strategy</li>
+            <li>Email marketing setup</li>
+            <li>Basic launch guidance</li>
+            <li>Professional author bio</li>
+            <li>Email support</li>
+          </ul>
+          <a href="#contact" class="pkg-btn">Get Started</a>
+        </div>
+        <div class="pkg-card reveal">
+          <h3>Growth</h3>
+          <p class="desc">Authors ready to scale</p>
+          <ul>
+            <li>Full Amazon optimization</li>
+            <li>3 platform social strategy</li>
+            <li>Email setup plus launch sequence</li>
+            <li>Complete launch campaign</li>
+            <li>Brand strategy and bio</li>
+            <li>Basic PR outreach</li>
+            <li>30 day ad setup</li>
+            <li>2 consulting calls per month</li>
+          </ul>
+          <a href="#contact" class="pkg-btn">Get Started</a>
+        </div>
+        <div class="pkg-card pop reveal">
+          <h3>Bestseller</h3>
+          <p class="desc">Authors going all in</p>
+          <ul>
+            <li>Full Amazon optimization</li>
+            <li>All platform social media</li>
+            <li>Complete email funnel</li>
+            <li>Premium launch campaign</li>
+            <li>Complete author branding</li>
+            <li>Comprehensive PR and media</li>
+            <li>90 day ad management</li>
+            <li>4 consulting calls per month</li>
+          </ul>
+          <a href="#contact" class="pkg-btn">Get Started</a>
+        </div>
+        <div class="pkg-card reveal">
+          <h3>VIP Elite</h3>
+          <p class="desc">Done for you marketing</p>
+          <ul>
+            <li>Everything in Bestseller</li>
+            <li>Full social media management</li>
+            <li>Ongoing email management</li>
+            <li>White glove launch</li>
+            <li>Website content included</li>
+            <li>Premium PR and podcasts</li>
+            <li>Ongoing ad management</li>
+            <li>Unlimited consulting</li>
+          </ul>
+          <a href="#contact" class="pkg-btn">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESOURCES ===== -->
+  <section class="resources" id="resources">
+    <div class="wrap">
+      <div class="center">
+        <div class="badge">Free Resources</div>
+        <h2 class="heading">Tools and Guides for Authors</h2>
+        <p class="subtext">Free book marketing resources to jumpstart your journey. No cost. Just value.</p>
+      </div>
+      <div class="res-grid">
+        <div class="res-card reveal"><div class="res-ico">📋</div><div><h4>Book Launch Checklist</h4><p>50 plus action items for before, during, and after launch.</p></div></div>
+        <div class="res-card reveal"><div class="res-ico">📊</div><div><h4>Amazon Optimization Guide</h4><p>Step by step guide to optimizing your book listing.</p></div></div>
+        <div class="res-card reveal"><div class="res-ico">✉️</div><div><h4>Email Starter Kit</h4><p>Templates for your first 5 emails plus list building tips.</p></div></div>
+        <div class="res-card reveal"><div class="res-ico">📅</div><div><h4>Social Media Calendar</h4><p>30 day content plan for Bookstagram and BookTok.</p></div></div>
+        <div class="res-card reveal"><div class="res-ico">🔑</div><div><h4>Keyword Research Sheet</h4><p>Template for finding your best Amazon keywords.</p></div></div>
+        <div class="res-card reveal"><div class="res-ico">📝</div><div><h4>Author Bio Templates</h4><p>Short, medium, and long bios with real examples.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq-section">
+    <div class="wrap">
+      <div class="center">
+        <div class="badge">FAQ</div>
+        <h2 class="heading">Frequently Asked Questions</h2>
+        <p class="subtext">Everything you need to know about working with me.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">What is a book marketing expert and why do I need one?<span class="ic">+</span></button>
+          <div class="faq-a">A book marketing expert specializes in promoting books and building author brands. Publishing without a strategy is like opening a store with no sign. I bring specialized knowledge, industry connections, and proven systems that save you time and money while delivering measurable results.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What genres do you work with?<span class="ic">+</span></button>
+          <div class="faq-a">I work across all genres, both fiction and non-fiction. This includes romance, thriller, mystery, science fiction, fantasy, literary fiction, memoir, self-help, business, health, children's books, young adult, historical fiction, and more. Every genre has unique dynamics and I tailor strategies accordingly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you work with self-published and traditionally published authors?<span class="ic">+</span></button>
+          <div class="faq-a">Yes, both and everything in between. Whether you are self-publishing through Amazon KDP, working with a traditional publisher, using a hybrid press, or going fully independent, I create strategies for your specific model.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">When should I start marketing my book?<span class="ic">+</span></button>
+          <div class="faq-a">Ideally, three to six months before publication. The most effective campaigns begin well before the book is available. However, it is never too late. I also work with authors whose books are already published and need a visibility boost.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How long does it take to see results?<span class="ic">+</span></button>
+          <div class="faq-a">This depends on your goals, genre, budget, and starting point. Some strategies like Amazon Ads produce results within days. Others like email list building compound over time. I build for both short-term wins and long-term growth.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How much do your services cost?<span class="ic">+</span></button>
+          <div class="faq-a">Pricing depends on scope, duration, and your needs. I offer everything from one-time consulting calls to multi-month campaigns. Email me at kearlmendy@gmail.com for a custom quote.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you guarantee bestseller status?<span class="ic">+</span></button>
+          <div class="faq-a">No ethical professional can guarantee that. What I guarantee is a strategic, data-driven approach that maximizes your book's visibility and sales potential. My track record speaks for itself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What does the process look like?<span class="ic">+</span></button>
+          <div class="faq-a">Email me at kearlmendy@gmail.com. We schedule a free strategy session, I create a custom proposal, we formalize the partnership, I execute your campaign, and provide ongoing reporting and optimization throughout.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I hire you for just one service?<span class="ic">+</span></button>
+          <div class="faq-a">Absolutely. While comprehensive campaigns produce the best results, you can engage any individual service based on your current priorities and budget.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-layout">
+        <div class="contact-left reveal">
+          <div class="badge">Get In Touch</div>
+          <h2 class="heading">Let Us Start Your Book Marketing Journey</h2>
+          <p>You have written the book. Now let us make sure the world reads it. I offer a free, no obligation strategy session to discuss your book, goals, and the best path forward.</p>
+          <div class="email-box">
+            <div class="lbl">Email Me Directly</div>
+            <a href="mailto:kearlmendy@gmail.com">kearlmendy@gmail.com</a>
+          </div>
+          <p class="note">I respond to all emails within 24 hours.</p>
+          <div class="timeline">
+            <h4 style="font-size: 0.95rem; color: #1a2332; margin-bottom: 16px;">What Happens Next</h4>
+            <div class="tl-step"><div class="tl-dot">1</div><p><strong>Within 24 hours</strong> I review your inquiry and respond</p></div>
+            <div class="tl-step"><div class="tl-dot">2</div><p><strong>Within 48 hours</strong> we schedule your free strategy session</p></div>
+            <div class="tl-step"><div class="tl-dot">3</div><p><strong>Within 1 week</strong> you receive a custom marketing proposal</p></div>
+          </div>
+        </div>
+        <div class="form-box reveal">
+          <h3>Send Me a Message</h3>
+          <div class="form-ok" id="formOk">
+            <div class="chk">✓</div>
+            <h3>Message Sent Successfully!</h3>
+            <p>Thank you for reaching out. I will respond within 24 hours. I look forward to helping you achieve your marketing goals.</p>
+          </div>
+          <form id="contactForm" action="https://formspree.io/f/xzdakbrz" method="POST">
+            <input type="hidden" name="_subject" value="New Book Marketing Inquiry from Website" />
+            <input type="hidden" name="_template" value="table" />
+            <div class="fg-row">
+              <div class="fg"><label for="name">Full Name *</label><input type="text" id="name" name="Full Name" placeholder="Your full name" required /></div>
+              <div class="fg"><label for="email">Email Address *</label><input type="email" id="email" name="Email" placeholder="Your email" required /></div>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label for="book">Book Title</label><input type="text" id="book" name="Book Title" placeholder="Title or working title" /></div>
+              <div class="fg">
+                <label for="genre">Genre</label>
+                <select id="genre" name="Genre">
+                  <option value="">Select genre</option>
+                  <option>Fiction</option><option>Non-Fiction</option><option>Romance</option>
+                  <option>Thriller or Mystery</option><option>Science Fiction</option><option>Fantasy</option>
+                  <option>Memoir</option><option>Self-Help</option><option>Business</option>
+                  <option>Children's</option><option>Young Adult</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg-row">
+              <div class="fg">
+                <label for="status">Publishing Status</label>
+                <select id="status" name="Publishing Status">
+                  <option value="">Select status</option>
+                  <option>Not Yet Written</option><option>In Progress</option>
+                  <option>Completed Manuscript</option><option>Self-Published</option>
+                  <option>Traditionally Published</option><option>Hybrid Published</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="service">Service Interest</label>
+                <select id="service" name="Service Interest">
+                  <option value="">Select service</option>
+                  <option>Book Launch Campaign</option><option>Amazon Optimization</option>
+                  <option>Social Media Marketing</option><option>Email Marketing</option>
+                  <option>PR and Media Outreach</option><option>Author Branding</option>
+                  <option>Paid Advertising</option><option>Marketing Audit</option>
+                  <option>Consulting</option><option>Not Sure Yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg"><label for="msg">Your Message *</label><textarea id="msg" name="Message" placeholder="Tell me about your book, goals, and questions..." required></textarea></div>
+            <button type="submit" class="submit-btn" id="submitBtn">Send My Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta">
+    <h2>Your Book Deserves Great Marketing.</h2>
+    <p>Every day without a strategy is a day losing potential readers. Let us change that today.</p>
+    <a href="mailto:kearlmendy@gmail.com" class="btn btn-accent">Email kearlmendy@gmail.com</a>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-brand">Kearl <span class="accent">Mendy</span></div>
+    <p>Book Marketing Expert and Specialist</p>
+    <div class="footer-line"></div>
+    <p><a href="mailto:kearlmendy@gmail.com">kearlmendy@gmail.com</a></p>
+    <p style="margin-top: 14px; font-size: 0.72rem;">Copyright 2026 Kearl Mendy. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== JS ===== -->
+  <script>
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const navMenu = document.getElementById('navMenu');
+    burger.addEventListener('click', () => navMenu.classList.toggle('open'));
+    document.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Scroll reveal
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('shown'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // Formspree
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formOk = document.getElementById('formOk');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitBtn.classList.add('loading');
+      submitBtn.textContent = 'Sending...';
+      fetch('https://formspree.io/f/xzdakbrz', {
+        method: 'POST', body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(r => {
+        if (r.ok) {
+          form.style.display = 'none';
+          formOk.classList.add('show');
+          form.reset();
+        } else { throw new Error('Failed'); }
+      }).catch(() => {
+        alert('Something went wrong. Please email me directly at kearlmendy@gmail.com');
+      }).finally(() => {
+        submitBtn.classList.remove('loading');
+        submitBtn.textContent = 'Send My Inquiry';
+      });
+    });
+  </script>
+
+</body>
+</html>
